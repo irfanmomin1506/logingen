@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +11,9 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Sparkle cursor trail canvas -->
+    <canvas id="sparkleCanvas" aria-hidden="true"></canvas>
+
     <!-- Animated background blobs -->
     <div class="bg-blobs" aria-hidden="true">
         <div class="blob blob-1"></div>
@@ -25,6 +28,40 @@
     <!-- Grain overlay -->
     <div class="grain-overlay" aria-hidden="true"></div>
 
+    <!-- ========== FLOATING TOOLBAR ========== -->
+    <div class="toolbar" id="toolbar">
+        <!-- Dark/Light Mode Toggle -->
+        <button class="toolbar-btn" id="themeToggle" aria-label="Toggle dark/light mode" title="dark/light mode">
+            <span class="toolbar-icon" id="themeIcon">🌙</span>
+        </button>
+
+        <!-- Theme Color Picker -->
+        <div class="toolbar-btn theme-picker-toggle" id="themePickerToggle" aria-label="Pick accent color" title="pick your vibe">
+            <span class="toolbar-icon">🎨</span>
+            <div class="theme-picker" id="themePicker">
+                <span class="picker-label">pick your vibe</span>
+                <div class="color-options">
+                    <button class="color-dot active" data-color="purple" style="--dot-color: #a855f7;" aria-label="Purple theme"></button>
+                    <button class="color-dot" data-color="blue" style="--dot-color: #3b82f6;" aria-label="Blue theme"></button>
+                    <button class="color-dot" data-color="pink" style="--dot-color: #ec4899;" aria-label="Pink theme"></button>
+                    <button class="color-dot" data-color="green" style="--dot-color: #10b981;" aria-label="Green theme"></button>
+                    <button class="color-dot" data-color="orange" style="--dot-color: #f97316;" aria-label="Orange theme"></button>
+                    <button class="color-dot" data-color="cyan" style="--dot-color: #06b6d4;" aria-label="Cyan theme"></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sound Toggle -->
+        <button class="toolbar-btn" id="soundToggle" aria-label="Toggle sound effects" title="sound fx">
+            <span class="toolbar-icon" id="soundIcon">🔊</span>
+        </button>
+
+        <!-- Sparkle Trail Toggle -->
+        <button class="toolbar-btn" id="sparkleToggle" aria-label="Toggle sparkle trail" title="sparkle trail">
+            <span class="toolbar-icon" id="sparkleIcon">✨</span>
+        </button>
+    </div>
+
     <main class="login-container">
         <div class="login-card" id="loginCard">
             <!-- Glow ring -->
@@ -37,7 +74,7 @@
                     <div class="logo-wrapper">
                         <div class="logo" id="logo">✦</div>
                     </div>
-                    <h1 class="title">welcome back <span class="wave-emoji">👋</span></h1>
+                    <h1 class="title" id="loginTitle">welcome back <span class="wave-emoji">👋</span></h1>
                     <p class="subtitle">drop your deets & let's goooo 🚀</p>
                 </div>
 
@@ -188,6 +225,13 @@
                             </button>
                             <div class="input-border"></div>
                         </div>
+                        <!-- Password Strength Meter -->
+                        <div class="strength-meter" id="strengthMeter">
+                            <div class="strength-bar">
+                                <div class="strength-fill" id="strengthFill"></div>
+                            </div>
+                            <span class="strength-label" id="strengthLabel"></span>
+                        </div>
                         <span class="error-msg" id="signupPasswordError"></span>
                     </div>
 
@@ -296,6 +340,11 @@
         <div class="toast" id="toast">
             <span class="toast-icon">🎉</span>
             <span class="toast-text" id="toastText">you're in! slay 💅</span>
+        </div>
+
+        <!-- Keyboard shortcuts hint -->
+        <div class="shortcuts-hint" id="shortcutsHint">
+            <span>⌨️ shortcuts: <kbd>D</kbd> dark mode · <kbd>S</kbd> sound · <kbd>T</kbd> sparkle</span>
         </div>
     </main>
 
